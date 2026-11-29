@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How Astralis calculates the daily score | Astralis</title>
+  <meta name="description" content="Reproduce a simulator example and see how four theme scores produce an overall score of 69/100.">
+  <link rel="canonical" href="https://www.astralis.rs/daily-score.html">
+  <link rel="alternate" hreflang="en" href="https://www.astralis.rs/daily-score.html">
+  <link rel="alternate" hreflang="sr" href="https://www.astralis.rs/dnevni-rezultat.html">
+  <link rel="stylesheet" href="astralis-editorial.css">
+</head>
+<body class="editorial-page">
+  <a class="skip-link" href="#content">Skip to content</a>
+  <header class="editorial-header"><div class="editorial-wrap">
+    <a href="index.html?lang=en#view-daily" class="editorial-brand">✦ ASTRALIS</a>
+    <nav aria-label="Main menu"><a href="index.html?lang=en#view-daily">Open the simulator</a><a href="guides.html">Guides</a><a class="language-link" href="dnevni-rezultat.html" lang="sr" hreflang="sr">Srpski</a></nav>
+  </div></header>
+  <main id="content" tabindex="-1" class="editorial-wrap editorial-main">
+    <p class="editorial-breadcrumb"><a href="guides.html">Guides</a></p>
+    <h1 class="editorial-title">How Astralis calculates the daily score</h1>
+    <p class="editorial-lead">Reproduce a simulator example and see how four theme scores produce an overall score of 69/100.</p>
+    <p class="editorial-small">Published by <a href="about.html">Astralis</a></p>
+    <article class="editorial-copy">
+    <section>
+      <h2>Reproduce the example in the simulator</h2>
+      <p>Open the daily simulator. If the form is collapsed, select <strong>Birth details</strong>. Leave the name blank and enter the fictional details below.</p>
+      <ul><li>Birth date <strong>15 May 1990</strong></li><li>Birth time <strong>12:00</strong></li><li>Birthplace <strong>Belgrade, Serbia</strong></li><li>Reading date <strong>29 November 2026</strong></li></ul>
+      <p>Select <strong>Show reading without saving</strong> to see the result for the selected date. The save button opens your profile for today. If you already have a saved profile, you can try the example in a private tab.</p>
+      <p><a href="index.html?lang=en#view-daily">Open the simulator</a></p>
+    </section>
+    <section>
+      <h2>How four scores produce 69/100</h2>
+      <p>Under <strong>Reading by theme</strong>, the simulator shows four scores. Work &amp; Projects is 61, Relationships is 58, Wellbeing &amp; Rest is 70, and Curiosity &amp; Intuition is 88.</p>
+      <p>The simulator adds the four scores, divides the total by four and rounds to the nearest whole number. Here the sum is <strong>277</strong>, the average is <strong>69.25</strong>, and the profile card shows <strong>69/100</strong>.</p>
+      <figure style="margin:1rem 0">
+        <img src="score-en.png" width="366" height="421" alt="The simulator’s profile card showing a symbolic daily score of 69 out of 100." style="display:block;max-width:100%;height:auto;border-radius:.6rem">
+        <figcaption class="editorial-small">Astralis simulator screenshot for the selected date in this example.</figcaption>
+      </figure>
+    </section>
+    <section>
+      <h2>Why the same input produces the same score</h2>
+      <p>The simulator derives a starting number from the reading date and several illustrative markers in the profile. It uses that number to calculate the four theme scores consistently. The same inputs and date produce the same scores. Changing the date changes the calculation, while switching between English and Serbian changes the text you read.</p>
+      <p>The scores are part of the display and introduce questions about each theme. For example, read the prompt on the work card and choose one specific task to which you can apply it. A score of 69/100 does not express the probability of an event.</p>
+    </section>
+    <section>
+      <h2>Check how this example was produced</h2>
+      <p>The scores come from running the Astralis simulator with the fictional inputs above. The public source on GitHub contains the calculation in the <code>computeDailyForecast</code> function.</p><p><a href="https://github.com/CikaNidza412/astralis-sajt/blob/d10d96f42e84ac099eaec304019c1d55134e803f/astralis-app.js">View the calculation source</a></p>
+    </section>
+    </article>
+    <nav class="editorial-next" aria-label="Related guides"><ul><li><a href="read-a-daily-horoscope.html">A daily horoscope as a reflection prompt</a></li><li><a href="read-a-natal-chart.html">How to read a natal chart</a></li></ul></nav>
+  </main>
+  <footer class="editorial-footer"><div class="editorial-wrap">
+    <span class="editorial-small">© Astralis</span>
+    <nav aria-label="Site information"><a href="about.html">About Astralis</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms of use</a><a href="contact.html">Contact</a></nav>
+  </div></footer>
+</body>
+</html>
