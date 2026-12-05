@@ -22,6 +22,16 @@
                 radial-gradient(circle at 50% 85%, rgba(168, 85, 247, 0.12) 0%, transparent 45%);
             color: #f1f5f9;
             overflow-x: hidden;
+            isolation: isolate;
+        }
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            pointer-events: none;
+            background: linear-gradient(180deg, rgba(7, 9, 19, .28), rgba(7, 9, 19, .63)),
+                url("astralis-aura.webp") center 45% / cover no-repeat;
         }
 
         .glass-card {
