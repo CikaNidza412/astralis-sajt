@@ -39,6 +39,7 @@ function setAstralisPageLanguage() {
 document.addEventListener('DOMContentLoaded', () => {
     const url = new URL(window.location.href);
     const preferredLanguage = url.searchParams.get('lang');
+    const openUnknownExample = url.searchParams.get('example') === 'unknown-time';
     if (preferredLanguage === 'en' || preferredLanguage === 'sr') {
         setLanguage(preferredLanguage);
         // Guide links set the starting language. Later visits use the latest choice.
@@ -47,6 +48,12 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     setAstralisPageLanguage();
     showAstralisLocation();
+    if (openUnknownExample) {
+        url.searchParams.delete('example');
+        window.history.replaceState(window.history.state, '', url);
+        switchMainView('daily', { updateUrl: false, scroll: false });
+        showPublicBirthExample(true);
+    }
 
     new MutationObserver(setAstralisPageLanguage).observe(document.documentElement, {
         attributeFilter: ['lang']

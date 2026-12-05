@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 315" fill="none">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="900" y2="315" gradientUnits="userSpaceOnUse"><stop stop-color="#221841"/><stop offset="1" stop-color="#151127"/></linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffe8a3"/><stop offset="1" stop-color="#f0aa68"/></linearGradient>
+  </defs>
+  <rect width="900" height="315" rx="24" fill="url(#sky)"/>
+  <path d="M300 44v227M600 44v227" stroke="#bb9eff" stroke-opacity=".36" stroke-dasharray="3 8"/>
+  <g fill="#e4d9ff" opacity=".58">
+    <circle cx="37" cy="58" r="3"/><circle cx="75" cy="247" r="2"/><circle cx="250" cy="64" r="2"/><circle cx="266" cy="260" r="3"/>
+    <circle cx="346" cy="92" r="2"/><circle cx="376" cy="244" r="3"/><circle cx="532" cy="58" r="2"/><circle cx="568" cy="232" r="2"/>
+    <circle cx="652" cy="71" r="2"/><circle cx="697" cy="104" r="3"/><circle cx="810" cy="81" r="3"/><circle cx="867" cy="241" r="2"/>
+  </g>
+  <g transform="translate(150 158)">
+    <circle r="111" stroke="#e8bc7a" stroke-opacity=".16"/>
+    <circle r="79" stroke="#ffcc88" stroke-opacity=".30" stroke-dasharray="2 9"/>
+    <circle r="49" stroke="url(#gold)" stroke-width="5"/>
+    <path d="M0-65v-11m0 141v11m65-76h11m-141 0h-11m122-46 8-8m-100 100-8 8m100 0 8 8m-100-100-8-8" stroke="#ffce83" stroke-width="4" stroke-linecap="round"/>
+    <circle r="8" fill="#ffdb97"/>
+  </g>
+  <g transform="translate(450 158)">
+    <circle r="111" stroke="#c3acff" stroke-opacity=".20"/>
+    <circle r="79" stroke="#d5baff" stroke-opacity=".35" stroke-dasharray="2 9"/>
+    <path d="M13-51c-25 9-37 36-28 59 8 20 30 34 52 30-14 13-36 18-55 11-28-10-43-40-33-68C-43-43-15-58 13-51Z" fill="#e2ceff"/>
+    <path d="M29-45v18m-9-9h18M48-14v14m-7-7h14" stroke="#e9dbff" stroke-width="2.6" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(750 158)">
+    <circle r="111" stroke="#9cdac6" stroke-opacity=".18"/>
+    <circle r="79" stroke="#a9efdb" stroke-opacity=".35" stroke-dasharray="2 9"/>
+    <path d="M-63 18Q-44-26 0-26t63 44M-72 18H72" stroke="#96e5d2" stroke-width="4" stroke-linecap="round"/>
+    <path d="M-54 4Q-4-15 39 40" stroke="#baf5e7" stroke-width="3.5" stroke-linecap="round"/>
+    <circle cx="18" cy="18" r="8" fill="#baf5e7"/>
+    <path d="M18 41v16m0 0-6-7m6 7 6-7" stroke="#a0e8d7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

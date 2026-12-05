@@ -5,6 +5,7 @@
         let currentLang = 'en';
         let currentActiveView = 'daily';
         let dailyExample = true;
+        let activeBirthExample = null;
         let synastryExample = true;
 
         const UI_STRINGS = {
@@ -13,7 +14,7 @@
                 bookAuthor: 'Author',
                 exampleBadge: 'Examples',
                 languageSelectorLabel: 'Language selector',
-                profileStorageNote: "Saving keeps your birth details in this browser and opens today’s profile.",
+                profileStorageNote: "Trying a reading does not save your birth details. If you choose to save, they stay in this browser.",
                 synPrivacyNote: "Both sets of details stay in this open page and are never saved by the comparison tool.",
                 btnClearProfile: "Clear saved data",
                 profileDayTitle: "Your daily profile",
@@ -56,8 +57,8 @@
                 lblBirthTime: 'Birth Time',
                 lblUnknownTime: 'Unknown time',
                 lblTargetDate: "Reading Date",
-                btnSaveProfile: "Save and show today’s profile",
-                btnCalcHoroscope: "Show reading without saving",
+                btnSaveProfile: "Save birth details",
+                btnCalcHoroscope: "Try without saving",
                 profileGreetingDefault: "Illustrative Astrology Profile",
                 profileGreetingNamed: (name) => `Illustrative Profile • ${name}`,
                 elementPrefix: 'Element',
@@ -183,7 +184,7 @@
                 bookAuthor: 'Autor',
                 exampleBadge: 'Primeri',
                 languageSelectorLabel: 'Izbor jezika',
-                profileStorageNote: "Čuvanjem podaci o rođenju ostaju u ovom pregledaču i otvara se današnji profil.",
+                profileStorageNote: "Isprobavanje ne čuva podatke o rođenju. Ako ih sačuvaš, ostaju samo u ovom pregledaču.",
                 synPrivacyNote: "Podaci obe osobe ostaju na otvorenoj stranici i alat za poređenje ih ne čuva.",
                 btnClearProfile: "Obriši podatke",
                 profileDayTitle: "Tvoj dnevni profil",
@@ -226,8 +227,8 @@
                 lblBirthTime: 'Vreme rođenja',
                 lblUnknownTime: 'Ne znam sat',
                 lblTargetDate: "Datum tumačenja",
-                btnSaveProfile: "Sačuvaj i prikaži današnji profil",
-                btnCalcHoroscope: "Prikaži tumačenje bez čuvanja",
+                btnSaveProfile: "Sačuvaj podatke o rođenju",
+                btnCalcHoroscope: "Isprobaj bez čuvanja",
                 profileGreetingDefault: "Ilustrativni astrološki profil",
                 profileGreetingNamed: (name) => `Ilustrativni profil • ${name}`,
                 elementPrefix: 'Element',
@@ -1804,6 +1805,7 @@
         }
 
         function showSavedProfileToday(moveFocus = false) {
+            activeBirthExample = null;
             applyBirthProfile(savedBirthProfile);
             document.getElementById('target-date').value = getLocalDay();
             dailyExample = false;
@@ -1851,6 +1853,7 @@
         }
 
         function clearBirthProfile() {
+            activeBirthExample = null;
             try {
                 localStorage.removeItem(PROFILE_STORAGE_KEY);
                 for (const key of legacyProfileKeys) localStorage.removeItem(key);
@@ -1877,7 +1880,26 @@
             showToast(t().toastCleared, 'success');
         }
 
+        // Read-only demonstration. Never copies example values into form inputs or saved profiles.
+        function showPublicBirthExample(unknownTime = false) {
+            const c = CITIES_DATA[0];
+            activeBirthExample = {
+                birthDate: '1990-05-15', birthTime: '12:00', unknownTime,
+                targetDate: getLocalDay(), city: { lat: c.lat, lng: c.lng }
+            };
+            dailyExample = true;
+            calculateDailyReading();
+            const heading = document.getElementById('sun-sign-title');
+            heading?.focus({ preventScroll: true });
+            document.getElementById('profile-summary-card')?.scrollIntoView({ block: 'start' });
+        }
+
         function calculateDailyReading(reportError = false) {
+            if (activeBirthExample) {
+                updateReadingDate(activeBirthExample.targetDate);
+                runCalculation(false, activeBirthExample);
+                return true;
+            }
             updateReadingDate(document.getElementById('target-date').value || getLocalDay());
             if (!selectCity('main', reportError) || !document.getElementById('birth-date').value) return false;
             runCalculation(reportError);
@@ -2121,14 +2143,14 @@
         // =========================================================================
         // 8. RENDER DAILY HOROSCOPE & SYNASTRY
         // =========================================================================
-        function runCalculation(showNotification = false) {
+        function runCalculation(showNotification = false, example = null) {
             const s = t();
-            const nameVal = document.getElementById('user-name').value.trim();
-            const birthDate = document.getElementById('birth-date').value || '1990-05-15';
-            const birthTime = document.getElementById('birth-time').value || '12:00';
-            const unknownTime = document.getElementById('unknown-time').checked;
-            const targetDate = document.getElementById('target-date').value || getLocalDay();
-            const cityObj = selectedLocations.main;
+            const nameVal = example ? '' : document.getElementById('user-name').value.trim();
+            const birthDate = example?.birthDate || document.getElementById('birth-date').value || '1990-05-15';
+            const birthTime = example?.birthTime || document.getElementById('birth-time').value || '12:00';
+            const unknownTime = example?.unknownTime ?? document.getElementById('unknown-time').checked;
+            const targetDate = example?.targetDate || document.getElementById('target-date').value || getLocalDay();
+            const cityObj = example?.city || selectedLocations.main;
 
             const natal = calculateNatalChart(birthDate, birthTime, cityObj, unknownTime);
             const forecast = computeDailyForecast(natal, targetDate);
@@ -2376,6 +2398,7 @@
         }
 
         function selectQuickSign(signId) {
+            activeBirthExample = null;
             const sign = ZODIAC_SIGNS[signId];
             if (!sign) return;
             const m = String(sign.startMonth).padStart(2, '0');
@@ -2433,6 +2456,7 @@
 
             document.getElementById('natal-form').addEventListener('submit', (event) => {
                 event.preventDefault();
+                activeBirthExample = null;
                 dailyExample = false;
                 calculateDailyReading(true);
             });
@@ -2441,6 +2465,7 @@
                 document.getElementById(id).addEventListener('input', () => selectCity(target));
             }
             document.getElementById('btn-save-profile').addEventListener('click', saveBirthProfile);
+            document.getElementById('btn-show-birth-example').addEventListener('click', () => showPublicBirthExample(false));
             document.getElementById('btn-clear-profile').addEventListener('click', clearBirthProfile);
             document.getElementById('btn-profile-details').addEventListener('click', toggleBirthEditor);
             document.addEventListener('visibilitychange', () => {
