@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="sr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Laboratorija aspekata: izmeri ugao na zodijačkom krugu | Astralis</title>
+  <meta name="description" content="Izmeri kraći luk između dve tačke i proveri kako izabrani orbis menja rezultat. Bez datuma rođenja, naloga ili čuvanja podataka.">
+  <link rel="canonical" href="https://www.astralis.rs/laboratorija-aspekata.html">
+  <link rel="alternate" hreflang="en" href="https://www.astralis.rs/aspect-lab.html">
+  <link rel="alternate" hreflang="sr" href="https://www.astralis.rs/laboratorija-aspekata.html">
+  <link rel="stylesheet" href="astralis-editorial.css">
+  <link rel="stylesheet" href="aspect-lab.css">
+  <script src="aspect-lab.js" defer></script>
+</head>
+<body class="editorial-page">
+  <a class="skip-link" href="#content">Pređi na sadržaj</a>
+  <header class="editorial-header"><div class="editorial-wrap">
+    <a href="index.html?lang=sr" class="editorial-brand">✦ ASTRALIS</a>
+    <nav aria-label="Glavni meni"><a href="index.html?lang=sr">Otvori simulatore</a><a href="vodici.html">Vodiči</a><a href="aspect-lab.html" class="language-link" lang="en" hreflang="en">English</a></nav>
+  </div></header>
+  <main id="content" tabindex="-1" class="editorial-wrap editorial-main">
+ <p class="editorial-breadcrumb"><a href="vodici.html">Vodiči</a></p>
+ <h1 class="editorial-title">Laboratorija aspekata: izmeri ugao na zodijačkom krugu</h1>
+ <p class="editorial-lead">Izmeri kraći luk između dve tačke i proveri kako izabrani orbis menja rezultat. Bez datuma rođenja, naloga ili čuvanja podataka.</p>
+ <noscript><p>Ovaj primer možeš pratiti i bez JavaScripta: rešenja su ispod alata.</p></noscript>
+ <form class="aspect-lab" id="aspect-form" hidden>
+ <div class="aspect-controls">
+ <label>Tačka A (0–360°)<input type="number" name="a" min="0" max="360" step="any" value="359" required></label>
+ <label>Tačka B (0–360°)<input type="number" name="b" min="0" max="360" step="any" value="2" required></label>
+ <label>Orbis (0–12°)<input type="number" name="orb" min="0" max="12" step="any" value="4" required></label>
+ </div>
+ <div class="aspect-buttons">
+ <button type="submit">Izmeri ugao</button><button type="button" data-sample="wrap">Preko 0°</button><button type="button" data-sample="trine">Trigon na granici</button><button type="button" data-sample="square">Kvadrat van orbisa</button>
+ </div>
+ <div class="aspect-output">
+ <svg id="aspect-plot" aria-hidden="true" viewBox="0 0 240 240">
+ <circle cx="120" cy="120" r="74" fill="none" stroke="#667599"/><circle cx="120" cy="120" r="88" fill="none" stroke="#667599"/>
+ <path d="M120 25v190M25 120h190" stroke="#667599" stroke-dasharray="3 6" fill="none"/>
+ <text x="120" y="15" text-anchor="middle" fill="#f1f5f9" font-size="13">0°</text>
+ <circle data-point="" r="5" fill="#fcd775"/><circle data-point="" r="5" fill="#8be5ff"/>
+ <text data-point="" text-anchor="middle" dominant-baseline="central" fill="#fcd775" font-size="13">A</text>
+ <text data-point="" text-anchor="middle" dominant-baseline="central" fill="#8be5ff" font-size="13">B</text>
+ </svg>
+ <p id="aspect-result" role="status"></p>
+ </div></form>
+ <article class="editorial-copy"><section><h2>Tri mala eksperimenta</h2><ol><li><strong>Preko početka kruga.</strong> Od 359° do 2° direktna razlika je 357°, ali je kraći luk 3°. Sa orbisom 4° to je konjunkcija. Smanjite orbis na 2°: tačke se nisu pomerile, ali rezultat više nije unutar orbisa.</li><li><strong>Trigon na granici.</strong> Tačke na 45° i 167° razdvojene su 122°. Od tačnih 120° odstupaju 2°. Probajte orbis od 2° (aspekt se računa), a zatim 1° (ne računa se). Granica je uključena.</li><li><strong>Nije svaki blizak ugao aspekt.</strong> Tačke na 28° i 121° daju 93°. Najbliži je kvadrat od 90°, ali pri orbisu od 2° nedostaje jedan stepen tolerancije. Povećajte na 3° da vidite prelaz.</li></ol></section><section><h2>Prenesi vežbu na kartu</h2><p>Ako na karti piše 15° Bika, dodaj 30°, jer Bik počinje na 30° od 0° Ovna. Za 17° Device dodaj 150°. Upiši 45° i 167°, ne 15° i 17°. Obrni redosled tačaka: rezultat treba da ostane isti. Oznake A i B su na različitim prstenovima samo da bi se videle kada se poklope.</p></section><section><h2>Šta merenje ne govori</h2><p>Ovaj alat proverava samo pet uglova: 0°, 60°, 90°, 120° i 180°, sa jednim orbisom koji sami zadajete. Na sredini između dva ugla prikazuje manji. Natalni i sinastrijski simulatori mogu koristiti različite orbise za različite aspekte. Ovde se ne računaju položaji planeta, ne ocenjuju odnosi i ne predviđaju događaji. Ugao je geometrijska činjenica; astrološko značenje je simboličko tumačenje.</p></section></article>
+ <nav class="editorial-next" aria-label="Povezani vodiči"><ul><li><a href="citanje-natalne-karte.html">Kako čitati natalnu kartu</a></li><li><a href="sinastrija-na-primeru.html">Sinastrija na primeru</a></li></ul></nav>
+ </main>
+ <footer class="editorial-footer"><div class="editorial-wrap">
+    <span class="editorial-small">© Astralis</span><nav aria-label="Informacije o sajtu"><a href="o-nama.html">O Astralisu</a><a href="privatnost.html">Privatnost</a><a href="uslovi.html">Uslovi korišćenja</a><a href="kontakt.html">Kontakt</a></nav>
+  </div></footer>
+</body>
+</html>

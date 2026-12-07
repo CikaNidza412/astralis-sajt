@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aspect lab: measure an angle on the zodiac circle | Astralis</title>
+  <meta name="description" content="Measure the shorter arc between two points and see how your chosen orb changes the result. No birth date, account or saved data required.">
+  <link rel="canonical" href="https://www.astralis.rs/aspect-lab.html">
+  <link rel="alternate" hreflang="en" href="https://www.astralis.rs/aspect-lab.html">
+  <link rel="alternate" hreflang="sr" href="https://www.astralis.rs/laboratorija-aspekata.html">
+  <link rel="stylesheet" href="astralis-editorial.css">
+  <link rel="stylesheet" href="aspect-lab.css">
+  <script src="aspect-lab.js" defer></script>
+</head>
+<body class="editorial-page">
+  <a class="skip-link" href="#content">Skip to content</a>
+  <header class="editorial-header"><div class="editorial-wrap">
+    <a href="index.html?lang=en" class="editorial-brand">✦ ASTRALIS</a>
+    <nav aria-label="Main menu"><a href="index.html?lang=en">Open the simulators</a><a href="guides.html">Guides</a><a href="laboratorija-aspekata.html" class="language-link" lang="sr" hreflang="sr">Srpski</a></nav>
+  </div></header>
+  <main id="content" tabindex="-1" class="editorial-wrap editorial-main">
+ <p class="editorial-breadcrumb"><a href="guides.html">Guides</a></p>
+ <h1 class="editorial-title">Aspect lab: measure an angle on the zodiac circle</h1>
+ <p class="editorial-lead">Measure the shorter arc between two points and see how your chosen orb changes the result. No birth date, account or saved data required.</p>
+ <noscript><p>You can follow the examples without JavaScript: the worked answers are below the tool.</p></noscript>
+ <form class="aspect-lab" id="aspect-form" hidden>
+ <div class="aspect-controls">
+ <label>Point A (0–360°)<input type="number" name="a" min="0" max="360" step="any" value="359" required></label>
+ <label>Point B (0–360°)<input type="number" name="b" min="0" max="360" step="any" value="2" required></label>
+ <label>Orb (0–12°)<input type="number" name="orb" min="0" max="12" step="any" value="4" required></label>
+ </div>
+ <div class="aspect-buttons">
+ <button type="submit">Measure angle</button><button type="button" data-sample="wrap">Across 0°</button><button type="button" data-sample="trine">Trine at the limit</button><button type="button" data-sample="square">Square outside the orb</button>
+ </div>
+ <div class="aspect-output">
+ <svg id="aspect-plot" aria-hidden="true" viewBox="0 0 240 240">
+ <circle cx="120" cy="120" r="74" fill="none" stroke="#667599"/><circle cx="120" cy="120" r="88" fill="none" stroke="#667599"/>
+ <path d="M120 25v190M25 120h190" stroke="#667599" stroke-dasharray="3 6" fill="none"/>
+ <text x="120" y="15" text-anchor="middle" fill="#f1f5f9" font-size="13">0°</text>
+ <circle data-point="" r="5" fill="#fcd775"/><circle data-point="" r="5" fill="#8be5ff"/>
+ <text data-point="" text-anchor="middle" dominant-baseline="central" fill="#fcd775" font-size="13">A</text>
+ <text data-point="" text-anchor="middle" dominant-baseline="central" fill="#8be5ff" font-size="13">B</text>
+ </svg>
+ <p id="aspect-result" role="status"></p>
+ </div></form>
+ <article class="editorial-copy"><section><h2>Three short experiments</h2><ol><li><strong>Cross the starting line.</strong> The direct difference between 359° and 2° is 357°, but the shorter arc is 3°. A 4° orb includes this conjunction. Set the orb to 2°: the points have not moved, but the result is outside the orb.</li><li><strong>A trine on the limit.</strong> Points at 45° and 167° are 122° apart. That is 2° away from an exact 120° trine. Try an orb of 2° (included), then 1° (excluded). The limit itself is included.</li><li><strong>Nearest is not the same as matching.</strong> Points at 28° and 121° are 93° apart. The nearest target is a 90° square, but a 2° orb falls one degree short. Raise it to 3° to see the result change.</li></ol></section><section><h2>Try it with a chart</h2><p>If a chart lists 15° Taurus, add 30°, the distance from 0° Aries to the start of Taurus. For 17° Virgo, add 150°. Enter 45° and 167°, not 15° and 17°. Swap the order: the result should stay the same. A and B sit on separate rings so both remain visible even when they line up.</p></section><section><h2>What the result does not tell you</h2><p>This tool checks five angles only: 0°, 60°, 90°, 120° and 180°, all with one orb that you choose. At a tie, it shows the smaller angle. Natal and synastry simulators may use different orbs for different aspects. The lab does not calculate planetary positions, rate relationships or predict events. The angle is geometry; its astrological meaning is a symbolic interpretation.</p></section></article>
+ <nav class="editorial-next" aria-label="Related guides"><ul><li><a href="read-a-natal-chart.html">How to read a natal chart</a></li><li><a href="synastry-worked-example.html">Synastry worked example</a></li></ul></nav>
+ </main>
+ <footer class="editorial-footer"><div class="editorial-wrap">
+    <span class="editorial-small">© Astralis</span><nav aria-label="Site information"><a href="about.html">About Astralis</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms of use</a><a href="contact.html">Contact</a></nav>
+  </div></footer>
+</body>
+</html>

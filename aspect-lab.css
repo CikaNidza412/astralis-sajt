@@ -1,0 +1,12 @@
+.aspect-lab { max-width: 53rem; border: 1px solid var(--line); border-radius: 1rem; background: var(--card); padding: clamp(1rem, 4vw, 1.75rem); margin: 2rem 0; }
+.aspect-controls { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,9rem),1fr)); gap: 0.75rem; }
+.aspect-lab label { display: grid; gap: 0.4rem; }
+.aspect-lab input, .aspect-lab button { min-height: 44px; font: inherit; color: inherit; border-radius: 0.55rem; padding: 0.55rem 0.7rem; background: #0a1023; border: 1px solid #616c93; }
+.aspect-lab input { width: 100%; }
+.aspect-lab button { cursor: pointer; }
+.aspect-lab button[type=submit] { color: #17121a; background: #fcd775; font-weight: 700; }
+.aspect-lab :focus-visible { outline: 2px solid #fcd775; outline-offset: 3px; }
+.aspect-buttons { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
+.aspect-output { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; margin-top: 1rem; }
+.aspect-output p { flex: 1 1 15rem; line-height: 1.65; }
+.aspect-output svg { width: min(100%,14rem); height: auto; }
