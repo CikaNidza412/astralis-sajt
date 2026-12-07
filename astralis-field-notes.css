@@ -1,0 +1,8 @@
+/* Readable comparison and worked-example answers in the editorial guides. */
+.field-article .field-notes { display: grid; gap: .15rem; }
+.field-article .field-notes dt { padding: .7rem 1rem 0; border: 1px solid var(--line); border-bottom: 0; border-radius: .65rem .65rem 0 0; background: var(--card); color: #fcd775; font-weight: 650; }
+.field-article .field-notes dd { margin: -.15rem 0 .75rem; padding: .35rem 1rem .8rem; border: 1px solid var(--line); border-top: 0; border-radius: 0 0 .65rem .65rem; background: var(--card); }
+.field-article details { border-left: .2rem solid var(--accent); background: var(--card); padding: .4rem .85rem; margin: 0 0 1rem; }
+.field-article details summary { cursor: pointer; font-weight: 650; min-height: 2.4rem; align-content: center; }
+.field-article details p { margin: 0 0 .5rem; }
+.field-article details summary:focus-visible { outline: 2px solid var(--accent); }
