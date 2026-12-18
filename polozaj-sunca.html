@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="sr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Položaj Sunca i granice tropskih znakova | Astralis</title>
+  <meta name="description" content="Izračunaj prividnu ekliptičku dužinu Sunca za izabrani trenutak, uporedi dva vremena istog dana i proveri kada se menja tropski znak.">
+  <link rel="canonical" href="https://www.astralis.rs/polozaj-sunca.html">
+  <link rel="alternate" hreflang="en" href="https://www.astralis.rs/sun-position.html">
+  <link rel="alternate" hreflang="sr" href="https://www.astralis.rs/polozaj-sunca.html">
+  <link rel="stylesheet" href="astralis-editorial.css">
+  <link rel="stylesheet" href="solar-position.css">
+  <script src="solar-position.js" defer></script>
+</head>
+<body class="editorial-page">
+  <a class="skip-link" href="#content">Pređi na sadržaj</a>
+  <header class="editorial-header"><div class="editorial-wrap">
+    <a href="index.html?lang=sr" class="editorial-brand">✦ ASTRALIS</a>
+    <nav aria-label="Glavni meni"><a href="index.html?lang=sr">Početna</a><a href="vodici.html">Vodiči</a><a class="language-link" href="sun-position.html" lang="en" hreflang="en">English</a></nav>
+  </div></header>
+  <main id="content" tabindex="-1" class="editorial-wrap editorial-main">
+    <p class="editorial-breadcrumb"><a href="vodici.html">Vodiči</a></p>
+    <h1 class="editorial-title">Položaj Sunca i granice tropskih znakova</h1>
+    <p class="editorial-lead">Izračunaj prividnu ekliptičku dužinu Sunca za izabrani trenutak, uporedi dva vremena istog dana i proveri kada se menja tropski znak.</p>
+    <noscript><p>Razrađeni primeri su dostupni i bez interaktivnog proračuna.</p></noscript>
+    <form id="solar-form" class="solar-panel" hidden novalidate>
+      <div class="solar-inputs">
+        <label>Datum<input type="date" name="date" value="2026-03-20" min="1900-01-01" max="2100-12-31" required></label>
+        <label>Lokalno vreme<input type="time" name="time" value="13:00" required></label>
+        <label>UTC pomak<input type="text" name="offset" value="+01:00" maxlength="6" required autocomplete="off" aria-describedby="solar-offset-hint"></label>
+      </div>
+      <p class="editorial-small" id="solar-offset-hint">Format +01:00 ili −05:30. Za vreme već izraženo u UTC unesi +00:00. Koristi pomak koji je važio na uneti datum.</p>
+      <button type="submit">Izračunaj položaj</button>
+      <p id="solar-error" class="solar-message" role="alert"></p>
+      <section id="solar-result" class="solar-result" aria-live="polite" aria-atomic="true" hidden>
+        <h2>Rezultat za izabrano vreme</h2>
+        <dl id="solar-values" class="solar-values"></dl>
+        <p id="solar-caution" class="solar-message"></p>
+      </section>
+      <div class="solar-examples"><button type="button" data-solar-example="before">20. mart u 13.00</button><button type="button" data-solar-example="after">20. mart u 19.00</button><button type="button" data-solar-example="june">21. jun u 14.00</button></div>
+    </form>
+    <article class="editorial-copy">
+    <section>
+      <h2>Dve tačke istog dana</h2>
+      <p>Izaberi prvo 13.00, pa 19.00 za 20. mart 2026. Oba vremena koriste UTC+01:00, pa simulator računa za 12.00 i 18.00 UTC. Oko martovske ravnodnevice Sunce prelazi preko početka kruga. U prvom primeru je na strani Riba, a u drugom na strani Ovna. Zato tabela koja navodi samo datum može da bude nedovoljna blizu granice.</p>
+      <p>Zatim unesi 20. mart 2026, 12.00 i +00:00. Dobićeš isti položaj kao za 13.00 uz +01:00. Obe postavke opisuju isti trenutak. UTC pomak zavisi i od letnjeg računanja vremena.</p>
+    </section>
+    <section>
+      <h2>Proveri rezultat prema NASA/JPL</h2>
+      <p>Ovo su referentne prividne ekliptičke dužine iz sistema Horizons, za centar Zemlje. Položaji u alatu su približni i mogu se blago razlikovati.</p>
+      <ul class="solar-checks">
+        <li>20. mart 2026. u 12.00 UTC — 359,8854°</li>
+        <li>20. mart 2026. u 18.00 UTC — 0,1339°</li>
+        <li>21. jun 2026. u 12.00 UTC — 90,1428°</li>
+      </ul>
+      <p>Treći primer koristi +02:00, pa lokalnih 14.00 odgovara 12.00 UTC. Položaj je malo posle 90°, početka tropskog znaka Raka.</p>
+    </section>
+    <section>
+      <h2>Kako nastaje broj</h2>
+      <p>Alat prvo pretvara lokalno vreme u UTC i računa julijanski datum, kontinuirani broj dana koji se koristi u astronomiji. Zatim primenjuje približnu formulu Američke mornaričke opservatorije za prividnu ekliptičku dužinu Sunca. Dužina se meri od martovske ravnodnevice duž ekliptike, prividne godišnje putanje Sunca na nebu.</p>
+      <p>Tropski zodijak deli krug na dvanaest jednakih delova od 30°. Ovaj prikaz određuje taj sektor iz izračunate dužine. Astronomska sazvežđa imaju sopstvene granice. Za trenutak vrlo blizu granice znaka upotrebi preciznije efemeride. Alat računa u pregledaču za datume od 1900. do 2100.</p>
+      <ul><li><a href="https://aa.usno.navy.mil/faq/sun_approx">USNO, formula za približne koordinate Sunca</a></li><li><a href="https://ssd.jpl.nasa.gov/horizons/manual.html">NASA/JPL Horizons, veličina 31. Za proveru izaberi Sunce, centar Zemlje i UTC.</a></li></ul>
+    </section>
+    </article>
+    <nav class="editorial-next" aria-label="Vodiči"><ul><li><a href="laboratorija-aspekata.html">Laboratorija aspekata</a></li><li><a href="zasto-se-natalne-karte-razlikuju.html">Zašto se natalne karte razlikuju</a></li></ul></nav>
+  </main>
+  <footer class="editorial-footer"><div class="editorial-wrap">
+    <span class="editorial-small">© Astralis</span><nav><a href="o-nama.html">O Astralisu</a><a href="privatnost.html">Privatnost</a><a href="kontakt.html">Kontakt</a></nav>
+  </div></footer>
+</body>
+</html>

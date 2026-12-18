@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Sun’s position and tropical sign boundaries | Astralis</title>
+  <meta name="description" content="Calculate the Sun’s apparent ecliptic longitude, compare two times on the same day and see when the tropical sign changes.">
+  <link rel="canonical" href="https://www.astralis.rs/sun-position.html">
+  <link rel="alternate" hreflang="en" href="https://www.astralis.rs/sun-position.html">
+  <link rel="alternate" hreflang="sr" href="https://www.astralis.rs/polozaj-sunca.html">
+  <link rel="stylesheet" href="astralis-editorial.css">
+  <link rel="stylesheet" href="solar-position.css">
+  <script src="solar-position.js" defer></script>
+</head>
+<body class="editorial-page">
+  <a class="skip-link" href="#content">Skip to content</a>
+  <header class="editorial-header"><div class="editorial-wrap">
+    <a href="index.html?lang=en" class="editorial-brand">✦ ASTRALIS</a>
+    <nav aria-label="Main menu"><a href="index.html?lang=en">Home</a><a href="guides.html">Guides</a><a class="language-link" href="polozaj-sunca.html" lang="sr" hreflang="sr">Srpski</a></nav>
+  </div></header>
+  <main id="content" tabindex="-1" class="editorial-wrap editorial-main">
+    <p class="editorial-breadcrumb"><a href="guides.html">Guides</a></p>
+    <h1 class="editorial-title">The Sun’s position and tropical sign boundaries</h1>
+    <p class="editorial-lead">Calculate the Sun’s apparent ecliptic longitude, compare two times on the same day and see when the tropical sign changes.</p>
+    <noscript><p>The worked examples below are available without the interactive calculation.</p></noscript>
+    <form id="solar-form" class="solar-panel" hidden novalidate>
+      <div class="solar-inputs">
+        <label>Date<input type="date" name="date" value="2026-03-20" min="1900-01-01" max="2100-12-31" required></label>
+        <label>Local time<input type="time" name="time" value="13:00" required></label>
+        <label>UTC offset<input type="text" name="offset" value="+01:00" maxlength="6" required autocomplete="off" aria-describedby="solar-offset-hint"></label>
+      </div>
+      <p class="editorial-small" id="solar-offset-hint">Use +01:00 or −05:30 format. Enter +00:00 for times already in UTC. Use the offset in effect on the date you enter.</p>
+      <button type="submit">Calculate position</button>
+      <p id="solar-error" class="solar-message" role="alert"></p>
+      <section id="solar-result" class="solar-result" aria-live="polite" aria-atomic="true" hidden>
+        <h2>Result for the selected time</h2>
+        <dl id="solar-values" class="solar-values"></dl>
+        <p id="solar-caution" class="solar-message"></p>
+      </section>
+      <div class="solar-examples"><button type="button" data-solar-example="before">20 March at 13:00</button><button type="button" data-solar-example="after">20 March at 19:00</button><button type="button" data-solar-example="june">21 June at 14:00</button></div>
+    </form>
+    <article class="editorial-copy">
+    <section>
+      <h2>Two positions on the same day</h2>
+      <p>Try 13:00 and then 19:00 on 20 March 2026. Both times use UTC+01:00, so the calculation uses 12:00 and 18:00 UTC. Around the March equinox, the Sun crosses the starting line of the circle. The first example falls on the Pisces side and the second on the Aries side. A date-only table can miss that difference near a boundary.</p>
+      <p>Now enter 20 March 2026, 12:00 and +00:00. It gives the same position as 13:00 with +01:00. Both inputs describe the same instant. Remember to use the UTC offset in effect on that date, including any daylight saving adjustment.</p>
+    </section>
+    <section>
+      <h2>Check the result against NASA/JPL</h2>
+      <p>These are reference apparent ecliptic longitudes from Horizons for an observer at Earth’s center. The tool computes an approximation, so small differences are expected.</p>
+      <ul class="solar-checks">
+        <li>20 March 2026 at 12:00 UTC — 359.8854°</li>
+        <li>20 March 2026 at 18:00 UTC — 0.1339°</li>
+        <li>21 June 2026 at 12:00 UTC — 90.1428°</li>
+      </ul>
+      <p>The third example uses +02:00, so 14:00 local time corresponds to 12:00 UTC. The longitude lies just past 90°, the start of the tropical sign of Cancer.</p>
+    </section>
+    <section>
+      <h2>Where the number comes from</h2>
+      <p>The tool converts local time to UTC and calculates the Julian date, a continuous day count used in astronomy. It then applies the U.S. Naval Observatory approximation for the Sun’s apparent ecliptic longitude. Longitude here is measured from the March equinox along the ecliptic, the Sun’s apparent yearly path through the sky.</p>
+      <p>The tropical zodiac divides the circle into twelve equal 30° sectors. The result uses the computed longitude to identify that sector. Astronomical constellations have their own boundaries. For a time very close to a sign boundary, use a higher-precision ephemeris. The tool runs in your browser for dates from 1900 to 2100.</p>
+      <ul><li><a href="https://aa.usno.navy.mil/faq/sun_approx">USNO, approximation for the Sun’s coordinates</a></li><li><a href="https://ssd.jpl.nasa.gov/horizons/manual.html">NASA/JPL Horizons, quantity 31. To reproduce the references, select the Sun, Earth’s center and UTC.</a></li></ul>
+    </section>
+    </article>
+    <nav class="editorial-next" aria-label="Guides"><ul><li><a href="aspect-lab.html">Aspect lab</a></li><li><a href="why-birth-charts-differ.html">Why birth charts differ</a></li></ul></nav>
+  </main>
+  <footer class="editorial-footer"><div class="editorial-wrap">
+    <span class="editorial-small">© Astralis</span><nav><a href="about.html">About Astralis</a><a href="privacy.html">Privacy</a><a href="contact.html">Contact</a></nav>
+  </div></footer>
+</body>
+</html>
